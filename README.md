@@ -3,7 +3,6 @@
 Companion website for the FYDP Group 6 poster, Department of EEE, BRAC University, Summer 2026.
 It shows our wireless pacemaker battery charger: an interactive 3D model, simulation results, charging study and every report figure.
 
-**Live page:** https://claude.ai/artifact/SDVFcaR6bBeFvfkZN4T19e (private until shared from its page)
 
 All results on the site are simulations (HFSS, COMSOL, MATLAB/Simulink). Hardware tests are not included yet.
 
