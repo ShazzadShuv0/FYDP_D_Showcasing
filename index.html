@@ -706,16 +706,16 @@ el('text',{x:X(-7.15)+6,y:54}).textContent='safe zone, ≥ 95 % of peak';
 el('line',{x1:20,x2:700,y1:110,y2:110,stroke:'var(--rule)'});
 el('text',{x:24,y:126}).textContent='skin';
 // beam
-const bx=X(d-10),bw=X(d+10)-X(d-10);
-if(c)el('rect',{x:X(Math.max(d-10,-2.5)),y:96,width:Math.max(0,X(Math.min(d+10,2.5))-X(Math.max(d-10,-2.5))),height:62,fill:'var(--acc)',opacity:.35});
+const HW=6.35,bx=X(d-HW),bw=X(d+HW)-X(d-HW);
+if(c)el('rect',{x:X(Math.max(d-HW,-HW)),y:96,width:Math.max(0,X(Math.min(d+HW,HW))-X(Math.max(d-HW,-HW))),height:62,fill:'var(--acc)',opacity:.35});
 else el('rect',{x:bx,y:96,width:bw,height:62,fill:'none',stroke:'var(--mute)','stroke-dasharray':'2 5',opacity:.7});
 // implant
-el('rect',{x:X(-2.5),y:158,width:X(2.5)-X(-2.5),height:12,rx:2,fill:'var(--ink)'});
-el('text',{x:X(0),y:186,'text-anchor':'middle'}).textContent='5 mm receiver';
+el('rect',{x:X(-HW),y:158,width:X(HW)-X(-HW),height:12,rx:2,fill:'var(--ink)'});
+el('text',{x:X(0),y:186,'text-anchor':'middle'}).textContent='12.7 mm receiver';
 // charger halves
 const loud=Math.abs(d)>0.6&&!c&&!bub[k]?(d>0?'R':'L'):'';
-for(const [h,x0] of [['L',d-10],['R',d]]){el('rect',{x:X(x0)+1,y:80,width:X(x0+10)-X(x0)-2,height:16,rx:3,fill:loud===h?'var(--acc)':'var(--ink)',opacity:loud&&loud!==h?.45:1});
-el('text',{x:X(x0+5),y:74,'text-anchor':'middle'}).textContent=h==='L'?'left half':'right half'}
+for(const [h,x0] of [['L',d-HW],['R',d]]){el('rect',{x:X(x0)+1,y:80,width:X(x0+HW)-X(x0)-2,height:16,rx:3,fill:loud===h?'var(--acc)':'var(--ink)',opacity:loud&&loud!==h?.45:1});
+el('text',{x:X(x0+HW/2),y:74,'text-anchor':'middle'}).textContent=h==='L'?'left half':'right half'}
 if(bub[k]){el('ellipse',{cx:X(d),cy:102,rx:16,ry:6,fill:'var(--card)',stroke:'var(--acc)','stroke-width':2});}
 // arrow
 if(loud){const dir=d>0?-1:1,ax=X(d)+dir*0,ay=66;const t=el('text',{x:X(d),y:24,'text-anchor':'middle',style:'fill:var(--ink);font-weight:500'});t.textContent=dir<0?'← slide left':'slide right →'}
