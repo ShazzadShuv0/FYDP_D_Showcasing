@@ -44,7 +44,7 @@ nav a{flex:none;color:var(--mute);text-decoration:none;white-space:nowrap;font-s
 nav a:hover{color:var(--ink)}
 </style>
 <nav><div class="w"><b><i></i>FYDP Group 6</b><div class="links scroll">
-<a href="#model">Model</a><a href="#system">System</a><a href="#fields">Field models</a><a href="#pipeline">Pipeline</a><a href="#results">Results</a><a href="#charging">Charging</a><a href="#decision">Decision</a><a href="#figures">Figures</a></div></div></nav>
+<a href="#model">Model</a><a href="#system">System</a><a href="#fields">Field models</a><a href="#pipeline">Pipeline</a><a href="#results">Results</a><a href="#charging">Charging</a><a href="#ml">Alignment ML</a><a href="#loops">Pickup loops</a><a href="#decision">Decision</a><a href="#figures">Figures</a></div></div></nav>
 
 <style>
 #model{padding-top:clamp(28px,4vw,56px)}
@@ -87,12 +87,19 @@ nav a:hover{color:var(--ink)}
 <header class="band" id="model"><div class="w">
 <div class="hero">
 <div>
-<h1>Charging a pacemaker battery through 10 mm of tissue</h1>
-<p class="lede">An external charger sends power to a rechargeable implant and reads the battery back over the same link. We designed and simulated two ways to do it: a 6.78 MHz inductive link and a 1 MHz ultrasound link, then built the full chain from field model to battery charge curve for both.</p>
-<p>Move the charger over the implant, or change the implant depth, to see what the simulations predict at each position.</p>
+<h1>Charging a pacemaker battery through Human tissue</h1>
+<p class="lede">An external wireless charger sends power to a rechargeable implant and reads the battery back over the same link. Design and simulations are done in two ways : a 6.78 MHz inductive link and a 1 MHz ultrasound link.</p>
+
 <div class="meta">
-<div><b>Final-year design project, Group 6</b></div>
-<div>Department of EEE, BRAC University · Summer 2026</div>
+<div><b>Final Year Design Project - D, Group-6, ATC-11</b></div>
+<div>Department of EEE, BRAC University · Fall 2026</div>
+
+  <div><b>Group memebers:</b></div>
+  <div><b> - MD Shazzad Ahammed Shuvo</b></div>
+  <div><b> - Tirtha Nag</b></div>
+  <div><b> - Risana Rehma Chowdhury</b></div>
+  <div><b> - Arnab Mondal Dhruba</b></div>
+
 </div>
 </div>
 <div class="inst">
@@ -117,13 +124,7 @@ nav a:hover{color:var(--ink)}
 </div>
 </div>
 </div>
-<div class="figs">
-<div><strong>54.1<small> %</small></strong><span>DC to bus efficiency at 10 mm, inductive</span></div>
-<div><strong>±10<small> mm</small></strong><span>lateral offset still holding 5 V</span></div>
-<div><strong>0.46<small> W/kg</small></strong><span>peak SAR at 10 mm (limit 2 W/kg)</span></div>
-<div><strong>7.4<small> h</small></strong><span>200 mAh cell, 20 % to full</span></div>
-<div><strong>3 / 3</strong><span>battery packets decoded exactly</span></div>
-</div>
+
 </div></header>
 
 <style>
@@ -149,7 +150,7 @@ ul.plain li::before{content:"";position:absolute;left:0;top:.7em;width:8px;heigh
 </ul>
 </div>
 <div>
-<div class="frame"><img src="img/System_Overview.webp" alt="System overview flowchart: setup, charging and safe-mode phases" width="1800" height="900"></div>
+<div class="frame"><img src="img/Block_diagram_updated.jpg" alt="System overview flowchart: setup, charging and safe-mode phases" width="1800" height="900"></div>
 <p class="cap">System overview: alignment, charging and the branches for a full cell, a hot cell and lost packets.</p>
 <div class="seg tabs" id="bt"><button aria-pressed="true" data-v="Block_App_01">Inductive block diagram</button><button aria-pressed="false" data-v="Block_App_02">Ultrasound block diagram</button></div>
 <div class="frame"><img id="bimg" src="img/Block_App_01.webp" alt="Block diagram of the selected approach" width="1800" height="799"></div>
@@ -163,14 +164,14 @@ ul.plain li::before{content:"";position:absolute;left:0;top:.7em;width:8px;heigh
 </style>
 <section class="band" id="fields"><div class="w">
 <h2>The links were solved as fields first</h2>
-<p class="lede">Coil values and acoustic transmission came from field solvers. Every circuit run uses those numbers, not textbook formulas.</p>
+<p class="lede">Coil values and acoustic transmission came from field solvers. </p>
 <div class="duo">
 <div>
 <h3>Inductive coils in HFSS</h3>
 <p>Square planar spirals: a 40 mm, 13-turn Tx coil above the skin and a 22 mm Rx coil 10 mm below it. Solved in layered skin, fat and muscle, and again in air.</p>
 <div class="seg tabs" id="ht"><button aria-pressed="true" data-v="hfss_tissue">Tissue model</button><button aria-pressed="false" data-v="hfss_air">Air model</button></div>
 <div class="frame"><img id="himg" src="img/hfss_tissue.webp" alt="HFSS model of the Tx and Rx coils" width="1600" height="1142"></div>
-<p class="cap">L1 2.94 µH, L2 1.93 µH, M 405 nH, k 0.170 at 10 mm. Air and tissue give nearly the same coupling; tissue mainly adds loss.</p>
+
 </div>
 <div>
 <h3>Ultrasound beam in COMSOL</h3>
@@ -225,7 +226,7 @@ td.num{text-align:right}th.num{text-align:right}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="results"><div class="w">
-<h2>The inductive link keeps 5 V over a far wider window</h2>
+<h2>Comparison</h2>
 <p class="lede">Both links reach 5 V at the nominal 10 mm. Away from it they part ways: the ultrasound beam loses the receiver after about 2 mm of offset or 3° of tilt, while the inductive link holds regulation to ±10 mm and 5°.</p>
 <div class="ctlrow">
 <div class="seg" id="cm"><button aria-pressed="true" data-v="e">DC to bus efficiency</button><button aria-pressed="false" data-v="l">Link efficiency</button><button aria-pressed="false" data-v="v">Bus voltage</button></div>
@@ -237,7 +238,7 @@ td.num{text-align:right}th.num{text-align:right}
 <div class="grid3">
 <div>
 <h3>Where the 10 mm input power goes</h3>
-<p class="small">Each bar is the full input, including gate drive. Orange is what reaches the 5 V bus.</p>
+<p class="small">Each bar is the full input including gate drive. Orange is what reaches the 5 V bus.</p>
 <div class="bars" id="lossb"></div>
 <div class="keyl" id="lossk"></div>
 <p>The ultrasound path itself absorbs 86 mW, more than the whole inductive Tx coil loss of 33 mW. That is the main reason its efficiency is lower.</p>
@@ -249,18 +250,18 @@ td.num{text-align:right}th.num{text-align:right}
 <thead><tr><th></th><th class="num">Inductive</th><th class="num">Ultrasound</th></tr></thead>
 <tbody>
 <tr><td>SNR</td><td class="num">33.9 dB</td><td class="num">10.8 dB</td></tr>
-<tr><td>Bit error rate</td><td class="num">&lt; 10⁻¹⁵</td><td class="num">2.4 × 10⁻⁴</td></tr>
+<tr><td>Bit error rate</td><td class="num">&lt; 10⁻ ¹⁵</td><td class="num">2.4 × 10⁻⁴</td></tr>
 <tr><td>ADC step</td><td class="num">397 counts</td><td class="num bad">28 counts</td></tr>
 <tr><td>Battery packets</td><td class="num">3 of 3</td><td class="num bad">0 of 3</td></tr>
 <tr><td>Power cut when full or hot</td><td class="num">Yes</td><td class="num bad">No</td></tr>
 </tbody></table></div>
-<p>At 10 mm the ultrasound receiver sits in a blind spot of the reflection, so the charger never learned the cell was full. At 12 mm the same link decodes cleanly.</p>
+
 </div>
 <div>
 <h3>Exposure against limits</h3>
 <p class="small">Bar length against each limit; the dark tick is the limit.</p>
 <div class="bars" id="safe"></div>
-<p>The ultrasound link already exceeds the cardiac I<sub>SPTA</sub> guidance at the nominal position, and reaches 1150 mW/cm² when the charger pushes harder to make up for misalignment.</p>
+<p>The ultrasound link already exceeds the cardiac I<sub>SPTA</sub> guidance at the nominal position and reaches 1150 mW/cm² when the charger pushes harder to make up for misalignment.</p>
 </div>
 </div>
 </div></section>
@@ -271,8 +272,8 @@ td.num{text-align:right}th.num{text-align:right}
 @media(max-width:900px){.duo2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="charging" style="background:var(--card);border-block:1px solid var(--rule)"><div class="w">
-<h2>A full charge takes about 7.4 hours and warms tissue by under 2 K</h2>
-<p class="lede">Charging a 200 mAh cell from 20 %, with the BMS firmware in the loop: constant current, constant voltage, temperature pauses and state-of-health estimation.</p>
+<h2>Charging</h2>
+<p class="lede">A full charge takes about 7.4 hours and warms tissue by under 2 K. Charging a 200 mAh cell from 20 %, with the BMS firmware in the loop: constant current, constant voltage, temperature pauses and state-of-health estimation.</p>
 <div class="duo2">
 <div>
 <div class="ctlrow"><div class="seg" id="cg"><button aria-pressed="true" data-v="n">Nominal, both links</button><button aria-pressed="false" data-v="h">Hot start, inductive</button></div></div>
@@ -292,6 +293,149 @@ td.num{text-align:right}th.num{text-align:right}
 </div></section>
 
 <style>
+#ml .figs{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:28px}
+.mlplay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.mlbox{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.mlbox svg{display:block;width:100%;height:auto}
+.mlbox svg text{font:13px Geist,system-ui,sans-serif;fill:var(--mute)}
+.mlbox .read div:nth-child(4){border-right:0}
+.mlctl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--rule)}
+.mlctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-size:16px;color:var(--ink);flex:none}
+.mlctl input{flex:1;accent-color:var(--acc);height:44px}
+.mlctl span{font-size:14px;color:var(--mute);min-width:7ch;text-align:right}
+#mlnote{padding:12px 16px 16px;border-top:1px solid var(--rule);min-height:76px;font-size:15px}
+.mlcmp{display:grid;gap:26px}
+.mlcmp h3{margin-bottom:4px}
+.hb{display:grid;grid-template-columns:9ch minmax(0,1fr) 7ch;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.hb .meter{margin:0}
+.hb b{font-weight:500;text-align:right}
+.mlnote2{margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--rule);padding-top:24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.mlplay,.mlnote2{grid-template-columns:minmax(0,1fr)}#ml .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="ml"><div class="w">
+<h2>A 1.35 kB neural network checks the alignment before full power turns on</h2>
+<p class="lede">The charger sends a 5 µs probe ping first and listens to the echo. A small network in the ESP32 reads it and does two jobs: it decides whether the receiver gets at least 95 % of peak power, so 500 mW may switch on and it tells the user how far to slide and which way. A split transmitter, with a left and a right half, gives the network the side information it needs.</p>
+
+
+<div class="mlplay">
+<div class="mlbox">
+<div class="read">
+<div><span>True offset</span><strong id="mlt">10.5 mm</strong></div>
+<div><span>Network estimate</span><strong id="mlp">10–12 mm</strong></div>
+<div><span>Gate</span><strong id="mlg">Locked</strong></div>
+<div><span>Tx power</span><strong id="mlw">15 mW</strong></div>
+</div>
+<svg id="mlsv" viewBox="0 0 720 330" role="img" aria-label="Top view of the charger moving over the implant, with the safe zone and the timeline of the closed-loop run"></svg>
+<div class="mlctl"><button id="mlpb" aria-label="Play">▶</button><input type="range" id="mlsl" min="1" max="25" step="1" value="1" aria-label="Ping step"><span id="mls">step 1</span></div>
+<div id="mlnote"></div>
+</div>
+<div class="mlcmp">
+<div>
+<h3>Unsafe cases wrongly let through</h3>
+<p class="small">Offsets of 7.15 to 9 mm, on held-out families. Target under 1 %.</p>
+<div id="mlfar"></div>
+</div>
+<div>
+<h3>With 4× more noise (18 dB SNR)</h3>
+<div id="mlsnr"></div>
+</div>
+<div>
+<h3>Guidance: which 2 mm zone the charger is in</h3>
+<div id="mlgd"></div>
+<p class="small" style="margin-top:10px">Without the left/right halves the echo is the same from 0 to 6 mm, so the other models mix up those zones. The split transmitter also gives the slide direction right every time from 1 to 6 mm.</p>
+</div>
+</div>
+</div>
+
+<div class="figs">
+<div><strong>0.20<small> %</small></strong><span>unsafe 7.15–9 mm cases let through (0.16 % mean over families)</span></div>
+<div><strong>99.75<small> %</small></strong><span>gel air bubbles caught</span></div>
+<div><strong>0.31<small> mm</small></strong><span>mean guidance error, direction 100 %</span></div>
+<div><strong>1.35<small> kB</small></strong><span>int8 model, no loss of safety</span></div>
+<div><strong>3.17<small> ms</small></strong><span>per ping on a 240 MHz MCU</span></div>
+</div>
+
+<div class="mlnote2">
+<div>
+<h3>Result figures</h3>
+<p class="small" style="margin-top:8px">From the k-Wave channel to the Simulink closed loop. The same figures are in the gallery under Alignment ML.</p>
+<div class="seg tabs" id="mlt2"><button aria-pressed="true" data-v="ml_kwave_channel">k-Wave</button><button aria-pressed="false" data-v="ml_gate">Gate</button><button aria-pressed="false" data-v="ml_guidance">Guidance</button><button aria-pressed="false" data-v="ml_closedloop">Closed loop</button></div>
+<p class="cap" id="mlfc"></p>
+<h3 style="margin-top:28px">The inductive link is next</h3>
+<p>The same pipeline on the 6.78 MHz link with a split pick-up is not ready yet. Its network lets through 15.8 % of unsafe cases near the 3.7 mm cutoff and places the charger in the right zone 63.7 % of the time. In the closed-loop run the gate never unlocks charging. The next step is to train it on the four HFSS pickup-loop voltages instead.</p>
+</div>
+<div><div class="frame"><img id="mlfi" src="img/ml_kwave_channel.webp" alt="ML alignment result figure" width="1800" height="928" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<style>
+.lpwrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+#lpsv{touch-action:none;cursor:grab;outline:none}
+#lpsv:active{cursor:grabbing}
+#lpsv:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.lpsteps{counter-reset:s;display:grid;gap:18px;margin-top:14px}
+.lpsteps div{counter-increment:s;padding-left:40px;position:relative}
+.lpsteps div::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.lpsteps b{font-weight:500;display:block}
+@media(max-width:900px){.lpwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="loops"><div class="w">
+
+<div class="lpwrap">
+<div class="mlbox">
+<div class="read" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><span>Alignment</span><strong id="lpp">100 %</strong><span style="display:block;height:10px;border-radius:5px;background:var(--rule);margin-top:12px;overflow:hidden"><span id="lppb" style="display:block;height:100%;width:100%;background:var(--acc);border-radius:5px"></span></span></div>
+<div style="border-right:0"><span>Move the transmitter</span><strong id="lpa" aria-live="polite" aria-atomic="true">Aligned</strong></div>
+</div>
+<svg id="lpsv" viewBox="0 0 720 432" tabindex="0" role="img" aria-label="Top view of the transmitter coil with four pickup loops over the fixed implant coil. Drag the transmitter, or use the arrow keys."></svg>
+<div class="mlctl" style="flex-wrap:wrap"><button id="lprs" aria-label="Centre the charger" style="width:auto;padding:0 16px;border-radius:22px;font-size:14px">Centre</button><span style="text-align:left;flex:1;min-width:20ch">Drag the transmitter, or select the picture and use the arrow keys.</span></div>
+</div>
+<div>
+
+</div>
+</div>
+</div></section>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),sv=$('#lpsv'),NS='http://www.w3.org/2000/svg';
+const S=7.6,CX=360,CY=212,LIM=18,P=[['L',-14,0],['R',14,0],['U',0,-14],['D',0,14]];
+let ox=7,oy=-3;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e};
+const g=r=>1/(1+Math.pow(r/20,4)),q=(x,y)=>g(Math.hypot(ox+x,oy+y)),base=g(14);
+function draw(){
+sv.innerHTML='';
+for(let m=-20;m<=20;m+=10){el('line',{x1:CX+m*S,x2:CX+m*S,y1:30,y2:392,stroke:'var(--rule)','stroke-width':m?0.6:1});el('line',{y1:CY+m*S,y2:CY+m*S,x1:CX-24*S,x2:CX+24*S,stroke:'var(--rule)','stroke-width':m?0.6:1})}
+const h=11*S;el('rect',{x:CX-h,y:CY-h,width:2*h,height:2*h,rx:6,fill:'var(--acc)',opacity:.12,stroke:'var(--acc)','stroke-width':2,'stroke-dasharray':'6 4'});
+const cx=CX+ox*S,cy=CY+oy*S;
+for(const [i,w] of [[0,20],[1,17.5],[2,15],[3,12.5]])el('rect',{x:cx-w*S,y:cy-w*S,width:2*w*S,height:2*w*S,rx:10-i*2,fill:'none',stroke:'var(--ink)','stroke-width':2.2,opacity:.8});
+el('text',{x:cx,y:cy-20*S-10,'text-anchor':'middle'}).textContent='transmitter coil, 40 mm';
+for(const [n,px,py] of P){const r=q(px,py)/base,lx=cx+px*S,ly=cy+py*S,s=3.5*S;
+el('rect',{x:lx-s,y:ly-s,width:2*s,height:2*s,rx:3,fill:r>1.08?'var(--acc)':'var(--mute)',opacity:r>1.08?Math.min(.95,.35+(r-1)*1.5):.25,stroke:'var(--ink)','stroke-width':1.5});}
+const mag=Math.hypot(ox,oy),pct=Math.max(0,Math.round(100*(1-Math.pow(mag/20,2))));
+if(mag>2){const ux=-ox/mag,uy=-oy/mag,L=Math.min(70,20+mag*3.8),tx=cx+ux*L,ty=cy+uy*L,a=Math.atan2(uy,ux);
+el('line',{x1:cx,y1:cy,x2:tx,y2:ty,stroke:'var(--acc)','stroke-width':5,'stroke-linecap':'round'});
+el('path',{d:`M${tx+ux*8},${ty+uy*8} L${tx-15*Math.cos(a-0.5)},${ty-15*Math.sin(a-0.5)} L${tx-15*Math.cos(a+0.5)},${ty-15*Math.sin(a+0.5)}Z`,fill:'var(--acc)'});}
+else{el('circle',{cx,cy,r:11,fill:'none',stroke:'var(--ink)','stroke-width':3});el('circle',{cx,cy,r:4,fill:'var(--ink)'});}
+el('rect',{x:24,y:406,width:22,height:14,rx:3,fill:'var(--acc)',opacity:.12,stroke:'var(--acc)','stroke-width':1.5,'stroke-dasharray':'4 3'});el('text',{x:54,y:418}).textContent='implant coil (fixed)';
+el('rect',{x:250,y:406,width:14,height:14,rx:2,fill:'var(--acc)',opacity:.8});el('text',{x:272,y:418}).textContent='loop nearer the implant';
+el('text',{x:696,y:418,'text-anchor':'end'}).textContent='arrow = move the transmitter';
+let adv='Aligned';
+if(mag>2){const a=[Math.abs(ox)>1.5?(ox>0?'left':'right'):'',Math.abs(oy)>1.5?(oy>0?'up':'down'):''].filter(Boolean).join(' and ');adv=a[0].toUpperCase()+a.slice(1)}
+$('#lpp').textContent=pct+' %';$('#lppb').style.width=pct+'%';$('#lpa').textContent=adv;
+sv.setAttribute('aria-label',`Alignment ${pct} percent. Move the transmitter: ${adv}.`);
+}
+const cl=v=>Math.round(Math.max(-LIM,Math.min(LIM,v))*2)/2;
+let drag=null;
+sv.addEventListener('pointerdown',e=>{const r=sv.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,ox,oy,k:720/r.width};sv.setPointerCapture(e.pointerId)});
+sv.addEventListener('pointermove',e=>{if(!drag)return;ox=cl(drag.ox+(e.clientX-drag.x)*drag.k/S);oy=cl(drag.oy+(e.clientY-drag.y)*drag.k/S);draw()});
+const end=()=>{drag=null};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
+sv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();ox=cl(ox+d[0]);oy=cl(oy+d[1]);draw()});
+$('#lprs').addEventListener('click',()=>{ox=0;oy=0;draw()});
+draw();
+})();
+</script>
+
+<style>
 .dec{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
 .score{display:grid;gap:18px}
 .score .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -303,24 +447,7 @@ td.num{text-align:right}th.num{text-align:right}
 #decision ul.plain li{max-width:none}
 @media(max-width:900px){.dec{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="decision"><div class="w">
-<h2>We are building the inductive link</h2>
-<p class="lede">Weighted over efficiency, alignment tolerance, safety margin, telemetry and cost, the inductive design scores 4.30 out of 5 against 2.70. With equal weights it is still ahead, 4.0 to 3.0.</p>
-<div class="dec">
-<div class="score">
-<div><div class="big"><span>Inductive, 6.78 MHz</span><b>4.30</b></div><div class="meter"><div style="width:86%;background:var(--acc)"></div></div></div>
-<div><div class="big"><span>Ultrasound, 1 MHz</span><b>2.70</b></div><div class="meter"><div style="width:54%;background:var(--invink)"></div></div></div>
-<p class="small">Weighted design-matrix score out of 5.</p>
-</div>
-<ul class="plain">
-<li>Higher efficiency at 10 mm: 54.1 % against 41.9 %, with ZVS held at the nominal position.</li>
-<li>Holds 5 V to ±10 mm offset and 5° tilt; the ultrasound link needs ±2 mm and 3°.</li>
-<li>SAR stays well under the limit; the ultrasound link is over the cardiac I<sub>SPTA</sub> guidance at nominal.</li>
-<li>Telemetry works at every simulated position, so the charger always knows when to stop.</li>
-<li>One condition: the Rx coil must sit in the polymer header. A titanium can shields 6.78 MHz, with a skin depth of about 0.12 to 0.25 mm.</li>
-</ul>
-</div>
-</div></section>
+
 
 <style>
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:20px;scrollbar-width:thin}
@@ -341,7 +468,7 @@ dialog.lb::backdrop{background:rgba(10,11,12,.72)}
 <h2>All result figures</h2>
 <p class="lede">The full set of simulation plots from the report. Select one to open it at full size.</p>
 <div class="galbar">
-<div class="seg" id="gf"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="a1">Inductive</button><button aria-pressed="false" data-v="a2">Ultrasound</button><button aria-pressed="false" data-v="c">Comparison and charging</button></div>
+<div class="seg" id="gf"><button aria-pressed="true" data-v="all">All</button><button aria-pressed="false" data-v="a1">Inductive</button><button aria-pressed="false" data-v="a2">Ultrasound</button><button aria-pressed="false" data-v="c">Comparison and charging</button><button aria-pressed="false" data-v="ml">Alignment ML</button></div>
 <div class="nb"><button id="gp" aria-label="Previous figures">←</button><button id="gn" aria-label="Next figures">→</button></div>
 </div>
 <div class="gal" id="gal" tabindex="0"></div>
@@ -356,7 +483,7 @@ footer{border-top:1px solid var(--rule)}
 @media(max-width:900px){.ft{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer class="band"><div class="w ft">
-<div><h3>Team</h3><p>Risana Rehma Chowdhury</p><p>Tirtha Nag</p><p>MD Shazzad Ahammed Shuvo</p><p>Arnab Mondal Dhruba</p></div>
+<div><h3>Team</h3><p>MD Shazzad Ahammed Shuvo</p><p>Risana Rehma Chowdhury</p><p>Tirtha Nag</p><p>Arnab Mondal Dhruba</p></div>
 <div><h3>ATC 11</h3><p>Dr. Nahid Akhter Jahan, chair</p><p>Dr. Farjana Akter Jhuma</p><p>Subhan Zawad Bihan</p></div>
 <div><h3>Tools</h3><p>Ansys HFSS · COMSOL Multiphysics</p><p>MATLAB and Simulink</p><p>All results are simulations; hardware tests follow.</p></div>
 </div></footer>
@@ -454,7 +581,7 @@ $('#scen').innerHTML=SC.map(s=>`<div><div class="lbl"><span>${s[0]}</span><b>${s
 $('#pos').innerHTML=[['Inductive',21],['Ultrasound',13]].map(s=>`<div><div class="lbl"><span>${s[0]}</span><b>${s[1]} of 23</b></div><div class="meter"><div style="width:${s[1]/23*100}%;background:${s[0]==='Inductive'?'var(--acc)':'var(--ink)'}"></div></div></div>`).join('');
 
 /* gallery */
-const G=[['res_A1_summary','a1','Inductive: bus voltage, efficiency and coupling over the sweep'],['res_A1_misalign','a1','Inductive: lateral offset and tilt'],['res_A1_losses','a1','Inductive: loss breakdown by position'],['res_A1_csh_sweep','a1','Shunt-capacitor bank sweep and ZVS'],['res_A1_control','a1','Inductive: closed-loop V_DD control'],['res_A1_implant_nominal','a1','Implant controller, 10 mm'],['res_A1_implant_d12','a1','Implant controller, 12 mm'],['res_A1_bs_nominal','a1','Inductive backscatter, 10 mm'],['res_A1_bs_d12','a1','Inductive backscatter, 12 mm'],['res_A1_bms_link_full','a1','BMS packets over the inductive link'],['res_A1_bms_charge_nominal','c','Charging study, nominal'],['res_A1_bms_charge_hot','c','Charging study, hot start'],['res_A2_summary','a2','Ultrasound: bus voltage and efficiency over the sweep'],['res_A2_losses','a2','Ultrasound: loss breakdown'],['res_A2_control_nominal','a2','Ultrasound: control at 10 mm'],['res_A2_control_d12','a2','Ultrasound: control at 12 mm'],['res_A2_control_norx','a2','Ultrasound: no receiver present'],['res_A2_bs_nominal','a2','Ultrasound backscatter, 10 mm (blind spot)'],['res_A2_bs_d12','a2','Ultrasound backscatter, 12 mm'],['res_A2_bms_link_full','a2','BMS packets over the ultrasound link'],['res_cmp_power','c','Delivered power, both approaches'],['res_cmp_losses','c','Loss comparison at 10 mm'],['res_bms_scenarios','c','Charging scenarios compared'],['res_bms_positions','c','Charge result at every position']];
+const G=[['res_A1_summary','a1','Inductive: bus voltage, efficiency and coupling over the sweep'],['res_A1_misalign','a1','Inductive: lateral offset and tilt'],['res_A1_losses','a1','Inductive: loss breakdown by position'],['res_A1_csh_sweep','a1','Shunt-capacitor bank sweep and ZVS'],['res_A1_control','a1','Inductive: closed-loop V_DD control'],['res_A1_implant_nominal','a1','Implant controller, 10 mm'],['res_A1_implant_d12','a1','Implant controller, 12 mm'],['res_A1_bs_nominal','a1','Inductive backscatter, 10 mm'],['res_A1_bs_d12','a1','Inductive backscatter, 12 mm'],['res_A1_bms_link_full','a1','BMS packets over the inductive link'],['res_A1_bms_charge_nominal','c','Charging study, nominal'],['res_A1_bms_charge_hot','c','Charging study, hot start'],['res_A2_summary','a2','Ultrasound: bus voltage and efficiency over the sweep'],['res_A2_losses','a2','Ultrasound: where the input power goes, by sweep'],['res_A2_control_nominal','a2','Ultrasound: control at 10 mm'],['res_A2_control_d12','a2','Ultrasound: control at 12 mm'],['res_A2_control_norx','a2','Ultrasound: no receiver present'],['res_A2_bs_nominal','a2','Ultrasound backscatter, 10 mm (blind spot)'],['res_A2_bs_d12','a2','Ultrasound backscatter, 12 mm'],['res_A2_bms_link_full','a2','BMS packets over the ultrasound link'],['res_cmp_power','c','Delivered power, both approaches'],['res_cmp_losses','c','Loss comparison at 10 mm'],['res_bms_scenarios','c','Charging scenarios compared'],['res_bms_positions','c','Charge result at every position'],['ml_kwave_channel','ml','k-Wave channel: echo, transmitter size, roll-off and all 15 scenarios'],['ml_sees','ml','What the network sees: noisy echoes at 0, 7 and 10 mm'],['ml_features','ml','How much each echo feature tells on its own'],['ml_gate','ml','Gate acceptance across offset, and where errors come from'],['ml_confusion','ml','Safety gate decisions for the three models'],['ml_lofo_snr','ml','Held-out families and noise sweep'],['ml_guidance','ml','7-zone guidance for the three models'],['ml_simulink_model','ml','Simulink closed-loop alignment model'],['ml_closedloop','ml','Closed loop: guidance, bubble cut-off and drift recovery'],['ml_iwpt_gate','ml','Inductive link: safety gate (not ready)'],['ml_iwpt_guidance','ml','Inductive link: guidance (not ready)'],['ml_iwpt_closedloop','ml','Inductive link: closed loop never unlocks']];
 let gv=G;const gal=$('#gal');
 function rg(f){gv=f==='all'?G:G.filter(g=>g[1]===f);gal.innerHTML=gv.map((g,i)=>`<figure data-i="${i}"><div class="frame"><img loading="lazy" src="img/${g[0]}.webp" alt="${g[2]}"></div><figcaption>${g[2]}</figcaption></figure>`).join('');gal.scrollLeft=0}
 rg('all');seg('gf',rg);
@@ -551,5 +678,86 @@ requestAnimationFrame(frame);
 }catch(err){console.error(err);fallback()}}
 }
 </script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=25,dx=[],ph=[],bub=[];
+for(let k=1;k<=N;k++){let d;if(k<=6)d=10.5-1.5*(k-1);else if(k<=17)d=1.5;else if(k<=23)d=-(8.5-1.5*(k-18));else d=-1;dx[k]=d;bub[k]=k===12||k===13;
+ph[k]=k===1?1:(k>=8&&k<=11)||(k>=15&&k<=17)||k>=24?3:2}
+const zone=d=>{const a=Math.abs(d),b=Math.min(5,Math.floor(a/2));return `${2*b}–${2*b+2} mm`};
+const note=k=>{
+if(k===1)return'Charger placed 10.5 mm off centre, outside the 7.15 mm safe zone. Only 15 mW probe pings go out.';
+if(k<=6)return'The right half hears the louder echo, so the charger says slide left. The user moves about 1.5 mm per ping.';
+if(k===7||k===14)return k===7?'Inside the safe zone. That is one safe ping; the gate waits for a second in a row so a noise spike cannot switch on full power.':'Bubble cleared. One safe ping again; waiting for the second.';
+if(bub[k])return'An air bubble forms in the gel. Without the gate only about 4.5 % of the power would reach the implant. The network raises the bubble alarm, power drops to 15 mW in the same ping, and the user is told to clear the gel, not to move.';
+if(k===18)return'The patient shifts and the charger slips to −8.5 mm. The gate locks within one ping and the arrow reverses: slide right.';
+if(k<=22&&k>18)return'Now the left half hears the louder echo, so the charger says slide right.';
+if(k===23)return'Back inside the safe zone. First safe ping.';
+return'Two safe pings in a row: 500 mW charging at about 52 % link efficiency.'};
+const sv=$('#mlsv'),X=x=>360+x*16,NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e};
+function draw(k){
+sv.innerHTML='';const d=dx[k],c=ph[k]===3;
+el('rect',{x:X(-7.15),y:40,width:X(7.15)-X(-7.15),height:150,fill:'var(--acc)',opacity:.07});
+for(const s of[-7.15,7.15])el('line',{x1:X(s),x2:X(s),y1:40,y2:190,stroke:'var(--acc)','stroke-dasharray':'4 4'});
+el('text',{x:X(7.15)+6,y:54}).textContent='7.15 mm cutoff';
+el('text',{x:X(-7.15)+6,y:54}).textContent='safe zone, ≥ 95 % of peak';
+// skin line and tissue
+el('line',{x1:20,x2:700,y1:110,y2:110,stroke:'var(--rule)'});
+el('text',{x:24,y:126}).textContent='skin';
+// beam
+const bx=X(d-10),bw=X(d+10)-X(d-10);
+if(c)el('rect',{x:X(Math.max(d-10,-2.5)),y:96,width:Math.max(0,X(Math.min(d+10,2.5))-X(Math.max(d-10,-2.5))),height:62,fill:'var(--acc)',opacity:.35});
+else el('rect',{x:bx,y:96,width:bw,height:62,fill:'none',stroke:'var(--mute)','stroke-dasharray':'2 5',opacity:.7});
+// implant
+el('rect',{x:X(-2.5),y:158,width:X(2.5)-X(-2.5),height:12,rx:2,fill:'var(--ink)'});
+el('text',{x:X(0),y:186,'text-anchor':'middle'}).textContent='5 mm receiver';
+// charger halves
+const loud=Math.abs(d)>0.6&&!c&&!bub[k]?(d>0?'R':'L'):'';
+for(const [h,x0] of [['L',d-10],['R',d]]){el('rect',{x:X(x0)+1,y:80,width:X(x0+10)-X(x0)-2,height:16,rx:3,fill:loud===h?'var(--acc)':'var(--ink)',opacity:loud&&loud!==h?.45:1});
+el('text',{x:X(x0+5),y:74,'text-anchor':'middle'}).textContent=h==='L'?'left half':'right half'}
+if(bub[k]){el('ellipse',{cx:X(d),cy:102,rx:16,ry:6,fill:'var(--card)',stroke:'var(--acc)','stroke-width':2});}
+// arrow
+if(loud){const dir=d>0?-1:1,ax=X(d)+dir*0,ay=66;const t=el('text',{x:X(d),y:24,'text-anchor':'middle',style:'fill:var(--ink);font-weight:500'});t.textContent=dir<0?'← slide left':'slide right →'}
+if(bub[k]){const t=el('text',{x:X(d),y:24,'text-anchor':'middle',style:'fill:var(--acc);font-weight:500'});t.textContent='clear the gel bubble'}
+// axis
+for(let m=-16;m<=16;m+=4){el('line',{x1:X(m),x2:X(m),y1:196,y2:201,stroke:'var(--mute)'});el('text',{x:X(m),y:215,'text-anchor':'middle'}).textContent=m}
+el('text',{x:700,y:215,'text-anchor':'end'}).textContent='offset, mm';
+// timeline
+const w=(680-20)/N;
+for(let j=1;j<=N;j++){const r=el('rect',{x:20+(j-1)*w+1,y:246,width:w-2,height:26,rx:3,fill:ph[j]===3?'var(--acc)':ph[j]===2?'var(--mute)':'var(--rule)',opacity:ph[j]===2?.45:1,style:'cursor:pointer'});r.addEventListener('click',()=>set(j));
+if(bub[j])el('circle',{cx:20+(j-.5)*w,cy:259,r:4,fill:'var(--card)'});}
+el('rect',{x:20+(k-1)*w-1,y:243,width:w+2,height:32,rx:4,fill:'none',stroke:'var(--ink)','stroke-width':2});
+const lg=[['var(--rule)',1,'init'],['var(--mute)',.45,'gate locked, 15 mW'],['var(--acc)',1,'charging, 500 mW']];let lx=20;
+for(const [f,o,t] of lg){el('rect',{x:lx,y:292,width:12,height:12,rx:2,fill:f,opacity:o});const tt=el('text',{x:lx+18,y:303});tt.textContent=t;lx+=t.length*7.4+44}
+el('circle',{cx:lx+6,cy:298,r:4,fill:'var(--card)',stroke:'var(--mute)'});el('text',{x:lx+16,y:303}).textContent='bubble';
+el('text',{x:700,y:236,'text-anchor':'end'}).textContent='ping step 1 to 25 (select one)';
+}
+function set(k){k=Math.max(1,Math.min(N,k));cur=k;$('#mlsl').value=k;$('#mls').textContent='step '+k;draw(k);
+$('#mlt').textContent=(dx[k]>0?'+':dx[k]<0?'−':'')+Math.abs(dx[k]).toFixed(1)+' mm';
+$('#mlp').textContent=bub[k]?'Bubble':zone(dx[k]);
+$('#mlg').textContent=ph[k]===3?'Open':ph[k]===1?'Init':'Locked';
+$('#mlw').textContent=ph[k]===3?'500 mW':'15 mW';$('#mlnote').textContent=note(k)}
+let cur=1,tm=null;
+$('#mlsl').addEventListener('input',e=>{stop();set(+e.target.value)});
+function stop(){clearInterval(tm);tm=null;$('#mlpb').textContent='▶';$('#mlpb').setAttribute('aria-label','Play')}
+$('#mlpb').addEventListener('click',()=>{if(tm){stop();return}if(cur>=N)set(1);$('#mlpb').textContent='❚❚';$('#mlpb').setAttribute('aria-label','Pause');tm=setInterval(()=>{if(cur>=N){stop();return}set(cur+1)},RM?1600:900)});
+set(1);
+// comparison bars
+const M=[['Amplitude threshold','var(--mute)'],['Network, no split','var(--mute)'],['Network, split Tx','var(--acc)']];
+const hb=(id,vals,max,fmt,tick,rc='9ch')=>{$(id).innerHTML=vals.map((v,i)=>v==null?'':`<div class="hb" style="grid-template-columns:17ch minmax(0,1fr) ${rc}"><span>${M[i][0]}</span><div class="meter"><div style="width:${Math.max(1,100*v/max)}%;background:${M[i][1]}"></div>${tick!=null?`<u style="left:${100*tick/max}%"></u>`:''}</div><b>${fmt(v,i)}</b></div>`).join('')};
+hb('#mlfar',[6.31,10.25,0.20],12,v=>v.toFixed(2)+' %',1);
+hb('#mlsnr',[44.03,null,1.60],50,v=>v.toFixed(2)+' %');
+const mae=[1.62,1.37,0.31];hb('#mlgd',[44.7,52.2,76.8],100,(v,i)=>v+' % · '+mae[i]+' mm',null,'15ch');
+// figure tabs
+const cap={ml_kwave_channel:'k-Wave: echo shape at each offset, power against transmitter size (20 mm keeps 90 % to 7.4 mm, 10 mm only to 1.2 mm), roll-off to the 7.15 mm cutoff, and all 15 scenarios, where air bubbles block most of the beam.',
+ml_gate:'Gate acceptance against offset on held-out families. The amplitude threshold and the network without the split transmitter keep accepting past 7.15 mm; the split network tapers off before the cutoff.',
+ml_guidance:'7-zone guidance. Exact zone 44.7 %, 52.2 % and 76.8 %; mean error 1.62, 1.37 and 0.31 mm.',
+ml_closedloop:'Simulink closed loop: guided in from +10.5 mm, two safe pings before 500 mW, cut-off during the gel bubble at steps 12–13, and recovery after the −8.5 mm shift.'};
+const fi=$('#mlfi');const setf=v=>{fi.src='img/'+v+'.webp';$('#mlfc').textContent=cap[v]};setf('ml_kwave_channel');
+const sg=$('#mlt2');sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of sg.children)x.setAttribute('aria-pressed',x===b);setf(b.dataset.v)});
+})();
+</script>
+
 </body>
 </html>
